@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#2A2234" />
+  <meta name="description" content="Scribble Lantern is a cozy beginner drawing PWA that turns ghostly, bookish, celestial, and blob-like characters into tiny step-by-step lessons." />
+  <title>Scribble Lantern</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="brand-row">
+        <img src="icon-192.png" alt="Scribble Lantern logo" class="brand-icon" />
+        <div>
+          <p class="eyebrow">tiny haunted art teacher</p>
+          <h1>Scribble Lantern</h1>
+        </div>
+      </div>
+      <p class="hero-copy">Pick one tiny build. Draw it slowly. Keep the weird little soul, but give it a simple skeleton.</p>
+      <div class="hero-actions">
+        <button id="newPromptBtn" class="primary-btn">Light a Prompt</button>
+        <button id="surpriseBtn" class="ghost-btn">Moon-Random</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="layout-grid">
+        <article class="lesson-card glow-card" id="lessonCard" aria-live="polite">
+          <div class="card-topline">
+            <span id="modePill" class="mode-pill">Ghostlings</span>
+            <span id="focusPill" class="focus-pill">shape seed</span>
+          </div>
+          <h2 id="promptTitle">Pocket Library Ghost</h2>
+          <p id="promptMood" class="prompt-mood">A shy little sheet-spirit trying to read a book larger than its emotional capacity.</p>
+
+          <div class="seed-strip">
+            <div>
+              <span class="mini-label">Start with</span>
+              <strong id="startShape">soft jellybean blob</strong>
+            </div>
+            <div>
+              <span class="mini-label">Face zone</span>
+              <strong id="faceZone">low third</strong>
+            </div>
+            <div>
+              <span class="mini-label">Prop anchor</span>
+              <strong id="propAnchor">book touches arms</strong>
+            </div>
+          </div>
+
+          <div class="button-row wrap-row">
+            <button id="showStepsBtn" class="secondary-btn">Show Me How</button>
+            <button id="drawnBtn" class="secondary-btn">I Drew It</button>
+            <button id="redrawBtn" class="secondary-btn">Re-Scribble</button>
+            <button id="saveBtn" class="secondary-btn">Save to Shelf</button>
+          </div>
+
+          <div class="tiny-status" id="tinyStatus">Your lantern is warm. Start with the big shape first.</div>
+        </article>
+
+        <aside class="blueprint-card glow-card">
+          <div class="section-heading">
+            <p class="eyebrow">tap-to-learn</p>
+            <h3>Lantern Blueprint</h3>
+          </div>
+          <div class="blueprint-stage" id="blueprintStage">
+            <svg viewBox="0 0 420 360" role="img" aria-label="Clickable drawing blueprint" class="blueprint-svg">
+              <defs>
+                <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#1b1422" flood-opacity="0.22"/>
+                </filter>
+              </defs>
+              <path id="svgBody" class="svg-body clickable-zone" tabindex="0" data-part="body" d="M140 93 C96 122 84 202 111 253 C137 302 190 316 240 298 C299 277 326 222 305 157 C286 99 196 58 140 93Z" />
+              <path id="svgDetail" class="svg-detail clickable-zone" tabindex="0" data-part="detail" d="M124 239 C148 252 171 250 194 238 C217 255 244 254 270 235" />
+              <g id="svgFace" class="clickable-zone" tabindex="0" data-part="face">
+                <circle cx="180" cy="185" r="11" />
+                <circle cx="230" cy="185" r="11" />
+                <path d="M195 215 C204 224 219 224 228 215" />
+              </g>
+              <g id="svgArms" class="clickable-zone" tabindex="0" data-part="arms">
+                <path d="M135 190 C102 192 92 217 108 234" />
+                <path d="M278 190 C313 195 320 221 302 239" />
+              </g>
+              <g id="svgProp" class="clickable-zone" tabindex="0" data-part="prop">
+                <path d="M164 233 L244 222 L270 265 L184 278 Z" />
+                <path d="M203 227 L226 272" />
+                <path d="M178 246 L199 243" />
+                <path d="M232 239 L253 236" />
+              </g>
+              <path id="svgSilhouette" class="svg-silhouette clickable-zone" tabindex="0" data-part="silhouette" d="M140 93 C96 122 84 202 111 253 C137 302 190 316 240 298 C299 277 326 222 305 157 C286 99 196 58 140 93Z" />
+            </svg>
+          </div>
+          <div class="part-help" id="partHelp">
+            <strong>Body</strong>
+            <p>Start with one big shape. Details are tiny tenants. The silhouette is the house.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="details-grid">
+        <article class="panel" id="stepsPanel">
+          <div class="section-heading">
+            <p class="eyebrow">drawing ritual</p>
+            <h3>Lantern Steps</h3>
+          </div>
+          <ol id="stepsList" class="steps-list"></ol>
+        </article>
+
+        <article class="panel">
+          <div class="section-heading">
+            <p class="eyebrow">keep it simple</p>
+            <h3>Too Much Rescue</h3>
+          </div>
+          <p id="detailLimit" class="soft-copy">Only one book detail. No background yet.</p>
+          <button id="messyBtn" class="ghost-btn full-btn">I Made It Messy</button>
+          <div id="rescueBox" class="rescue-box hidden"></div>
+        </article>
+
+        <article class="panel">
+          <div class="section-heading">
+            <p class="eyebrow">procreate helper</p>
+            <h3>Layer Lantern</h3>
+          </div>
+          <ul id="layerTips" class="layer-list"></ul>
+        </article>
+      </section>
+
+      <section class="shelf-section panel">
+        <div class="section-heading shelf-heading">
+          <div>
+            <p class="eyebrow">saved relics</p>
+            <h3>Scribble Shelf</h3>
+          </div>
+          <div class="shelf-actions">
+            <button id="exportBtn" class="secondary-btn small-btn">Export Shelf</button>
+            <button id="resetBtn" class="danger-btn small-btn">Reset App</button>
+          </div>
+        </div>
+        <div id="shelfGrid" class="shelf-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <template id="shelfItemTemplate">
+    <article class="shelf-item">
+      <div class="shelf-item-top">
+        <span class="mode-pill mini"></span>
+        <span class="status-pill"></span>
+      </div>
+      <h4></h4>
+      <p></p>
+      <div class="button-row">
+        <button class="secondary-btn small-btn mark-drawn">Drawn</button>
+        <button class="secondary-btn small-btn mark-redrawn">Redrawn</button>
+        <button class="ghost-btn small-btn remove-item">Remove</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

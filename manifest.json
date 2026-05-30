@@ -1,0 +1,24 @@
+{
+  "name": "Scribble Lantern",
+  "short_name": "Scribble",
+  "description": "A cozy beginner drawing PWA for tiny ghostly, bookish, celestial, and blob character lessons.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFF5E8",
+  "theme_color": "#2A2234",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
